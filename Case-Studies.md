@@ -11,25 +11,27 @@ There are situations when GPS altitude measurements give very inaccurate results
 *The script for generating this example is included in the [scripts/case-forest.py](scripts/case-forest.py)* file.
 
 The first scenario is a recording of my 6km run through a pine forest. The phone was placed in an armband on my left arm. The recorded path has a turnaround point at about 3.11km and I was traversing exactly the same path when going forth and back. The path was almost perfectly flat with a small hill near the turnaround point.  
-The plot below shows the measured altitude above mean sea level (MSL) as given by the GPS sensor. The dark line is an altitude as measured going forth to the turnaround point and the bright line as measured going back on the exactly same path:  
-![GPS data plot](img/forest-ars-gps.png)  
-The bright line is plotted in reverse so that ideally those two lines should overlap exactly with a discrepancy of an order of 10cm (resulting from the upward and downward motion of a runner). Clearly this is far from this goal and difference is about 30m in a worst case. Furthermore, the path does not reflect the human experienced altitude changes at all. Trying to improve this results by GPS measurements alone one can compare this with a [SRTM](http://srtm.csi.cgiar.org) elevation data which is shown on the plot below as dark (forth) and bright (back) orange lines.  
-![GPS and SRTM data plot](img/forest-ars-gps-srtm.png)  
+The plot below shows the measured altitude above mean sea level (MSL) as given by the GPS sensor. The dark line is an altitude as measured going forth to the turnaround point and the bright line as measured going back on the exactly same path:
+
+->![GPS data plot](img/forest-ars-gps.png)<-
+
+The bright line is plotted in reverse so that ideally those two lines should overlap exactly with a discrepancy of an order of 10cm (resulting from the upward and downward motion of a runner). Clearly this is far from this goal and difference is about 30m in a worst case. Furthermore, the path does not reflect the human experienced altitude changes at all. Trying to improve this results by GPS measurements alone one can compare this with a [SRTM](http://srtm.csi.cgiar.org) elevation data which is shown on the plot below as dark (forth) and bright (back) orange lines.
+
+![GPS and SRTM data plot](img/forest-ars-gps-srtm.png)
+
 The SRTM data is obtained from the space-based mission by radar measurements in a microwave range. Altitude values were obtained by interpolation of GPS latitude and longitude measurements on a 30m SRTM data grid. There is some improvement, the altitude variation is now quite small. However as in the previous case this plot does not reflect an experienced altitude changes well. Large altitude changes visible at the beginning of the plot were not experienced and there is a shift on the distance axis between them. This is caused by the horizontal GPS measurement error which was about 2m near the turnaround point but almost 25m between the beginning and the end of this recording. This 25m horizontal difference gives the observed vertical error as SRTM data points are interpolated at different places.  
-Finally, the plot below presents the results of `AltitudeRateSmoother` algorithm as red (forth) and green (back) lines. The discrepancy between them is largest at the beginning and the end and is about 2m which is much better results than GPS and SRTM plots. It is important that this path reflects an overall human experience, i.e. almost flat terrain with a small hill at the end. Generally, the quality of this filter which combines GPS and pressure measurement is much better than the GPS data or SRTM data alone.  
+Finally, the plot below presents the results of `AltitudeRateSmoother` algorithm as red (forth) and green (back) lines. The discrepancy between them is largest at the beginning and the end and is about 2m which is much better results than GPS and SRTM plots. It is important that this path reflects an overall human experience, i.e. almost flat terrain with a small hill at the end. Generally, the quality of this filter which combines GPS and pressure measurement is much better than the GPS data or SRTM data alone.
+
 ![GPS, SRTM and pressure data plot](img/forest-ars-gps-srtm-press.png)
 
 ### Comparison and details of filtering algorithms
 
 It is insightful to compare the variance of the filtered altitude for different filtering algorithms:
 
-`AltitudeRateSmoother`  
 ![Altitude rate smoother altitude with error](img/forest-ars-press-sd.png)
 
-`AltitudeRateFilter`  
 ![Altitude rate filter altitude with error](img/forest-arf-press-sd.png)
 
-`AltitudeFilter`  
 ![Altitude filter altitude with error](img/forest-af-press-sd.png)
 
 The `AltitudeRateSmoother` does not require time to converge to the low variance values since it is a forward-backward algorithm which works in two directions, i.e. at each point in time it uses both past and future points to estimate best altitude value. The main disadvantage is that it cannot be used for real-time filtering. The `AltitudeRateFilter` and `AltitudeFilter` are variants of Kalman filters which can be used as real-time filters. From the above plots it is evident that they require substantial convergence time, i.e. `AltitudeRateFilter` reaches a steady variance after 2km and `AltitudeFilter` after about 3km. All three filters estimate mean sea level pressure value. The plot below shows a difference of that estimate between these filters. Again, `AltitudeRateSmoother` gives the most stable results but in this case there is a very small difference between the remaining filters:
@@ -61,7 +63,7 @@ The plot below presents nine recordings taken along exactly the same path. The g
 Results of the application of `AltitudeRateFilter` are presented below for sixteen recordings that include the previous nine. Qualitatively this plot is much cleaner then the previous one and now many minor altitude variations can be observed. However there is a striking shift between different recordings, i.e. there is a constant offset between different recordings and this offset reaches magnitude of 10m. Unfortunately this effect is hard to overcome as this offset is most likely a direct result of GPS signal propagation errors.  
 ![Filtered Altitude](img/repeat-press-16.png)
 
-After moving every recording up or down so that the altitude mean values are set to the common value then those sixteen paths converge very accurately to a single altitude trace as shown below. The orange line is an interpolated altitude from the SRTM data. It is interesting to note how accurately this altitude plot covers to the filtered values outside the forest area. However inside the forest area the altitude is much higher which is most likely effect of the tall trees.
+After moving every recording up or down so that the altitude mean values are set to the common value then those sixteen paths converge very accurately to a single altitude trace as shown below. The orange line is an interpolated altitude from the SRTM data. It is interesting to note how accurately this altitude plot covers to the filtered values outside the forest area. However inside the forest area the altitude is much higher which is most likely effect of the tall trees.  
 ![Filtered Altitude positioned](img/repeat-press-moved-16.png)
 
 
