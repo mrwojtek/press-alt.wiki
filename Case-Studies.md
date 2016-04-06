@@ -1,14 +1,8 @@
-#### Contents
- - [Weak Signal in a Forest](weak-signal-in-a-forest)
- - [Good Signal on an Iland](good-signal-on-an-iland)
- - [Repeatability and offsets](repeatability-and-offsets)
- - [Summary](summary)
-
 There are situations when GPS altitude measurements give very inaccurate results. This page shows three different scenarios recorded by my Samsung i9300 phone and motivates the purpose for the altitude filtering and smoothing algorithms supported by pressure data. All altitudes on the plots below are give relative to the WGS84 ellipsoid.
 
 ## Weak Signal in a Forest
 
-*The script for generating this example is included in the [scripts/case-forest.py](scripts/case-forest.py)* file.
+*The script for generating this example is included in the [scripts/case-forest.py](https://github.com/mrwojtek/press-alt/blob/master/scripts/case-forest.py)* file.
 
 The first scenario is a recording of my 6km run through a pine forest. The phone was placed in an armband on my left arm. The recorded path has a turnaround point at about 3.11km and I was traversing exactly the same path when going forth and back. The path was almost perfectly flat with a small hill near the turnaround point.  
 The plot below shows the measured altitude above mean sea level (MSL) as given by the GPS sensor. The dark line is an altitude as measured going forth to the turnaround point and the bright line as measured going back on the exactly same path:
@@ -40,7 +34,7 @@ The `AltitudeRateSmoother` does not require time to converge to the low variance
 
 ## Good Signal on an Island
 
-*The script for generating this example is included in the [scripts/case-milos.py](scripts/case-milos.py)* file.
+*The script for generating this example is included in the [scripts/case-milos.py](https://github.com/mrwojtek/press-alt/blob/master/scripts/case-milos.py)* file.
 
 The second scenario is a recording taken on a bike trip through the Milos Island in Greece. The day of the recording was very sunny and the Island has very little trees and almost no tall vegetation. The trip was mostly through the back country terrain or through the small cities with medium-size buildings. The terrain was not flat and the recording contains a altitude difference of about 250m. Phone was placed in a backpack and had very good sky visibility. The plot below shows a comparison of raw GPS measurements, SRTM data interpolation and the altitude filtered by `AltitudeRateSmoother`:
 
@@ -59,7 +53,7 @@ The internal mean sea level pressure estimates shows some variation between the 
 
 ## Repeatability and offsets
 
-*The script for generating this example is included in the [scripts/case-repeat.py](scripts/case-repeat.py)* file.
+*The script for generating this example is included in the [scripts/case-repeat.py](https://github.com/mrwojtek/press-alt/blob/master/scripts/case-repeat.py)* file.
 
 The plot below presents nine recordings taken along exactly the same path. The green-shaded area is a forest area, the white region before the forest is a relatively open-spaced area and the white region after forest is a residential area with small houses. The phone was placed in a backpack during a bike ride. This plot shows GPS altitude measurements for this path. There is a definitive trace of altitude change but generally this data is quite noisy with altitude variations reaching 20m.
 
