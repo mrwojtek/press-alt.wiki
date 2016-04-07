@@ -1,1 +1,1 @@
-Welcome to the press-alt wiki!
+To find more about pressure altitude fusion algorithms used in this project see [Filtering Algorithms](https://github.com/mrwojtek/press-alt/wiki/Filtering-Algorithms). For presentation of the algorithms performance consult [Case Studies](https://github.com/mrwojtek/press-alt/wiki/Case-Studies) document.
