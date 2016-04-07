@@ -55,7 +55,7 @@ The internal mean sea level pressure estimates shows some variation between the 
 
 *The script for generating this example is included in the [scripts/case-repeat.py](https://github.com/mrwojtek/press-alt/blob/master/scripts/case-repeat.py)* file.
 
-The plot below presents nine recordings taken along exactly the same path. The green-shaded area is a forest area, the white region before the forest is a relatively open-spaced area and the white region after forest is a residential area with small houses. The phone was placed in a backpack during a bike ride. This plot shows GPS altitude measurements for this path. There is a definitive trace of altitude change but generally this data is quite noisy with altitude variations reaching 20m.
+It is worthwhile to compare many recordings taken along the same path but at differnet times and weather conditions. The plot below presents such a comparison of nine recordings taken along exactly the same path. The green-shaded area is a forest area, the white region before the forest is a relatively open-spaced area and the white region after forest is a residential area with small houses. The phone was placed in a backpack during a bike ride. This plot shows GPS altitude measurements for this path. There is a definitive trace of altitude change but generally this data is quite noisy with altitude variations reaching 20m.
 
 ![GPS Altitude](img/repeat-gps-9.png)
 
@@ -63,9 +63,13 @@ Results of the application of `AltitudeRateFilter` are presented below for sixte
 
 ![Filtered Altitude](img/repeat-press-16.png)
 
-After moving every recording up or down so that the altitude mean values are set to the common value then those sixteen paths converge very accurately to a single altitude trace as shown below. The orange line is an interpolated altitude from the SRTM data. It is interesting to note how accurately this altitude plot covers to the filtered values outside the forest area. However inside the forest area the altitude is much higher which is most likely effect of the tall trees.
+After moving every recording up or down so that the altitude mean values are fixed on the common value then those sixteen paths converge very accurately to a single altitude trace as shown below. The orange line is an interpolated altitude from the SRTM data. It is interesting to note how accurately this altitude plot converges to the filtered values outside the forest area. However, inside the forest area the SRTM altitude is larger which is most likely an effect of tall trees.
 
 ![Filtered Altitude positioned](img/repeat-press-moved-16.png)
 
 
 ## Summary
+
+Results presented here clearly shows that altitude estimation using a fusion of GPS and pressure measurements greatly improves the quality of altitude calculation. There are many drawbacks not covered in this document (see [Filtering Algorithms](https://github.com/mrwojtek/press-alt/wiki/Filtering-Algorithms)) but generally the use of presented algorithms is justified, especially for recreational activities characterized by relatively low speed, low dynamics and altitude range limited to the Earth's troposphere.
+
+Three is one more issue, i.e., the quality of a GPS and GPS antenna. The results above have been recorded by relatively high quality and new phone (Samsung Galaxy S3) which has quite good GPS set. Recently my phone GPS antenna started to fail and I have recorded the path from the previous section which had over 100m altitude error for a period of over 2 minutes as measured by GPS. Instead of that fact, in the end there were almost no visible influence on the filtered altitude.
